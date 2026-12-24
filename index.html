@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christopher Khan, mechanical engineering</title>
+<meta name="description" content="Christopher Khan studies mechanical engineering at Cornell (class of 2030). Drones and flight, clean energy and sustainability, hardware and device research. Looking for Summer 2027 engineering internships in NJ/NY.">
+<meta name="theme-color" content="#22324A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2322324A'/%3E%3Cpath d='M5 15h22' stroke='%23E6E9E3' stroke-width='2.5' stroke-linecap='round'/%3E%3Cellipse cx='7' cy='11' rx='5' ry='1.6' fill='%23E6E9E3'/%3E%3Cellipse cx='25' cy='11' rx='5' ry='1.6' fill='%23E6E9E3'/%3E%3Crect x='11' y='14' width='10' height='6' rx='2' fill='%23E6E9E3'/%3E%3Ccircle cx='21' cy='18' r='1.8' fill='%23F4D35E'/%3E%3C/svg%3E">
+<script>
+  // Progressive enhancement: the page is a normal vertical document until JS
+  // decides the screen can take the pinned horizontal flight.
+  (function (d) {
+    d.classList.add('js');
+    if (matchMedia('(min-width: 64rem) and (min-height: 700px) and (prefers-reduced-motion: no-preference)').matches) d.classList.add('flight');
+  })(document.documentElement);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+  <style>.needs-js { display: none !important; }</style>
+</noscript>
+<style>
+  :root {
+    --dusk: #22324A;
+    --dusk-hi: #2C4260;
+    --dusk-lo: #1A273A;
+    --chalk: #E6E9E3;
+    --chalk-2: #B7C0CB;
+    --slate: #7D8796;
+    --hudson: #4F7FA3;
+    --field: #8CC084;
+    --sun: #F4D35E;
+
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+
+    --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 4.5rem;
+    --nav: 3.75rem;
+    --gutter: clamp(1.25rem, 5vw, 3rem);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--dusk); color: var(--chalk);
+    font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 3px; }
+  ::selection { background: var(--sun); color: var(--dusk); }
+  .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: fixed; left: var(--s4); top: -5rem; z-index: 50; background: var(--sun); color: var(--dusk); padding: var(--s2) var(--s4); font-weight: 700; text-decoration: none; border-radius: 3px; }
+  .skip:focus { top: var(--s3); }
+
+  /* ---------- fixed nav: the recruiter fast path ---------- */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 40; height: var(--nav);
+    background: rgba(26, 39, 58, .88);
+    box-shadow: 0 1px 0 rgba(230, 233, 227, .08), 0 8px 24px -12px rgba(10, 16, 26, .6);
+  }
+  .nav-in { height: 100%; display: flex; align-items: center; gap: var(--s4); padding-inline: var(--gutter); }
+  .brand { font-family: var(--display); font-weight: 700; font-size: 1rem; text-decoration: none; margin-right: auto; display: none; }
+  .nav ul { display: flex; gap: var(--s1); margin: 0 auto 0 0; padding: 0; list-style: none; }
+  .nav ul a {
+    display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 var(--s2);
+    font-family: var(--display); font-weight: 600; font-size: .9rem; text-decoration: none; color: var(--chalk-2);
+    border-radius: 3px; transition: color .15s;
+  }
+  .nav ul a:hover { color: var(--chalk); }
+  .nav ul a:active { color: var(--sun); }
+  .todo {
+    font-family: var(--display); font-weight: 700; font-size: .62rem; line-height: 1; letter-spacing: .02em;
+    padding: 3px 5px; border-radius: 2px; background: var(--sun); color: var(--dusk);
+  }
+  .btn {
+    white-space: nowrap; display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s4);
+    font-family: var(--display); font-weight: 700; font-size: .95rem; text-decoration: none; border-radius: 4px;
+    transition: transform .15s var(--ease);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(1px); }
+  .btn-sun { background: var(--sun); color: var(--dusk); box-shadow: 0 1px 0 rgba(0,0,0,.2), 0 6px 18px -8px rgba(244, 211, 94, .55); }
+  .btn-line { color: var(--chalk); box-shadow: inset 0 0 0 2px var(--chalk-2); }
+
+  /* ---------- route: vertical by default (phones, no JS, reduced motion) ---------- */
+  .route-wrap { position: relative; }
+  .route { position: relative; }
+  .stop {
+    position: relative; padding: calc(var(--nav) + var(--s7)) var(--gutter) 0;
+    scroll-margin-top: 0;
+  }
+  .stop + .stop { padding-top: var(--s8); }
+  #skills, #contact { scroll-margin-top: calc(var(--nav) + var(--s4)); }
+  .copy { max-width: 36rem; }
+
+  .sign { display: inline-flex; flex-direction: column; align-items: flex-start; margin: 0 0 var(--s4); }
+  .sign span {
+    font-family: var(--display); font-weight: 650; font-size: .92rem; line-height: 1.2;
+    background: var(--field); color: var(--dusk); padding: .45rem .8rem; border-radius: 5px;
+    outline: 2px solid var(--dusk); outline-offset: -5px;
+    box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 10px 20px -12px rgba(10, 16, 26, .8);
+  }
+  .sign::after { content: ""; width: 3px; height: .9rem; margin-left: 1.1rem; background: var(--chalk-2); }
+
+  h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+  .name { font-weight: 800; font-size: clamp(2.75rem, 6.4vw, 6.25rem); line-height: .92; letter-spacing: -.025em; font-variation-settings: "opsz" 96; }
+  .name span { display: block; white-space: nowrap; }
+  h2 { font-weight: 750; font-size: clamp(1.75rem, 2.8vw, 2.6rem); line-height: 1.05; letter-spacing: -.015em; }
+  h3 { font-weight: 700; font-size: 1.25rem; line-height: 1.15; }
+  .where { margin: var(--s3) 0 0; color: var(--chalk-2); }
+  .copy p { margin: var(--s3) 0 0; }
+  .lede { font-size: 1.15rem; margin-top: var(--s5) !important; }
+  .status { color: var(--field); font-weight: 700; }
+  .kit { color: var(--chalk-2); font-size: .95rem; }
+  .kit b { color: var(--chalk); font-weight: 700; }
+  .state { display: inline-block; margin-top: var(--s3); font-family: var(--display); font-weight: 650; font-size: .85rem; padding: 3px 9px; border-radius: 3px; color: var(--sun); box-shadow: inset 0 0 0 1.5px var(--sun); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
+  .hint { color: var(--chalk-2); font-size: .95rem; }
+
+  .stat { display: flex; align-items: baseline; gap: var(--s3); flex-wrap: wrap; }
+  .stat strong { font-family: var(--display); font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--sun); letter-spacing: -.02em; }
+
+  .readout {
+    display: inline-flex; align-items: baseline; gap: var(--s2); margin-top: var(--s5) !important;
+    padding: var(--s2) var(--s4); border-radius: 4px; background: var(--dusk-lo);
+    box-shadow: inset 0 0 0 1px rgba(244, 211, 94, .35);
+    font-family: var(--display); font-weight: 600;
+  }
+  .readout strong { color: var(--sun); font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 4.2ch; text-align: right; }
+  .fine { font-size: .9rem; color: var(--chalk-2); }
+
+  /* drone-camera viewfinder for photo slots */
+  .shot {
+    position: relative; display: grid; place-items: center; text-align: center;
+    aspect-ratio: 4 / 3; width: 100%; max-width: 26rem; margin-top: var(--s5); padding: var(--s5);
+    font-family: var(--display); font-size: .9rem; color: var(--chalk-2);
+    --c: var(--chalk-2); --l: 20px;
+    background:
+      linear-gradient(var(--c), var(--c)) top left / var(--l) 2px,
+      linear-gradient(var(--c), var(--c)) top left / 2px var(--l),
+      linear-gradient(var(--c), var(--c)) top right / var(--l) 2px,
+      linear-gradient(var(--c), var(--c)) top right / 2px var(--l),
+      linear-gradient(var(--c), var(--c)) bottom left / var(--l) 2px,
+      linear-gradient(var(--c), var(--c)) bottom left / 2px var(--l),
+      linear-gradient(var(--c), var(--c)) bottom right / var(--l) 2px,
+      linear-gradient(var(--c), var(--c)) bottom right / 2px var(--l),
+      radial-gradient(rgba(230, 233, 227, .16) 1px, transparent 1.2px) 0 0 / 7px 7px,
+      var(--dusk-lo);
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+  }
+  .shot::before { content: ""; position: absolute; top: 12px; right: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--sun); }
+
+  .shot.photo { display: block; padding: 10px; }
+  .shot.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; border-radius: 2px; }
+  .shot.photo.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .shot.photo.pair img { object-position: 50% 50%; }
+  .shot-sm { max-width: 20rem; aspect-ratio: 16 / 9; padding: var(--s3); --l: 14px; }
+  .ext { display: inline-block; font-family: var(--display); font-weight: 650; text-decoration: none; box-shadow: inset 0 -2px 0 var(--sun); padding-bottom: 1px; }
+  .ext:hover { color: var(--sun); }
+  .ext:active { opacity: .8; }
+
+  /* 3D models (Onshape exports) */
+  .model { position: relative; z-index: 2; margin: var(--s5) 0 0; width: 100%; max-width: 26rem; }
+  .model model-viewer {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 6px; cursor: pointer;
+    background: radial-gradient(circle at 50% 42%, #3A5577 0%, var(--dusk-hi) 38%, var(--dusk-lo) 78%);
+    box-shadow: inset 0 0 0 1px rgba(230, 233, 227, .14), 0 2px 4px rgba(8, 12, 20, .3), 0 22px 44px -22px rgba(8, 12, 20, .85);
+    --poster-color: transparent; --progress-bar-color: var(--sun);
+  }
+  .model model-viewer:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+  .mv-fallback { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .mv-fallback[hidden] { display: none; }
+  .chip-3d { position: absolute; top: 10px; left: 10px; font-family: var(--display); font-weight: 800; font-size: .75rem; padding: 3px 7px; border-radius: 3px; background: var(--sun); color: var(--dusk); pointer-events: none; }
+  .model.live .chip-3d { display: none; }
+  .model figcaption { margin-top: var(--s2); font-size: .88rem; color: var(--chalk-2); }
+
+  /* scenes: line art, decorative only */
+  .scene {
+    position: relative; margin: var(--s6) calc(var(--gutter) * -1) 0; aspect-ratio: 16 / 9;
+    border-bottom: 2px solid var(--chalk);
+    background: linear-gradient(to bottom, transparent 40%, rgba(79, 127, 163, .16));
+  }
+  .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
+  .ln { fill: none; stroke: var(--chalk); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .ln-w { fill: none; stroke: var(--hudson); stroke-width: 3; stroke-linecap: round; }
+  .ln-g { fill: none; stroke: var(--field); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .ln-d { fill: none; stroke: var(--chalk-2); stroke-width: 2; stroke-dasharray: 9 8; stroke-linecap: round; }
+  .ln-cl { fill: none; stroke: var(--field); stroke-width: 1.6; stroke-dasharray: 22 6 4 6; }
+  .st { fill: url(#stip); }
+  .st-l { fill: url(#stipL); }
+  .st-g { fill: url(#stipG); }
+  .glass { fill: var(--dusk-lo); }
+  .lit { fill: var(--sun); }
+  .panel { fill: var(--sun); fill-opacity: .1; stroke: var(--field); stroke-width: 3; }
+  .blades { transform-box: view-box; }
+  .sun { position: absolute; left: 0; top: 0; z-index: 1; width: 92px; height: 92px; margin: -46px 0 0 -46px; pointer-events: none; filter: drop-shadow(0 0 18px rgba(244, 211, 94, .45)); }
+  .copy, .shot { position: relative; z-index: 2; }
+
+  .drone { display: none; }
+  .trail { display: none; }
+
+  /* ---------- footer ---------- */
+  .foot { padding: var(--s7) var(--gutter) var(--s6); color: var(--chalk-2); font-size: .9rem; background: var(--dusk-lo); }
+  .foot p { margin: 0; }
+
+  /* last stop: skills + contact */
+  .two { display: grid; gap: var(--s7); }
+  .skills { margin: var(--s4) 0 0; display: grid; gap: var(--s3); }
+  .skills div { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--s3); padding-top: var(--s3); border-top: 1px solid rgba(230, 233, 227, .18); }
+  .skills dt { font-family: var(--display); font-weight: 700; }
+  .skills dd { margin: 0; color: var(--chalk-2); }
+  .email { display: inline-block; margin-top: var(--s4); font-family: var(--display); font-weight: 750; font-size: clamp(1.15rem, 5vw, 1.9rem); text-decoration: none; letter-spacing: -.01em; padding-bottom: 2px; box-shadow: inset 0 -3px 0 var(--sun); }
+  .email:hover { color: var(--sun); }
+  .email:active { opacity: .8; }
+  .links { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s5) 0 0; padding: 0; list-style: none; }
+  .links a { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s4); font-family: var(--display); font-weight: 650; text-decoration: none; border-radius: 4px; box-shadow: inset 0 0 0 2px rgba(183, 192, 203, .45); transition: transform .15s var(--ease); }
+  .links a:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 2px var(--sun); }
+  .links a:active { transform: translateY(1px); }
+
+  /* vertical-mode flight indicator: the drone descends the page */
+  html.js:not(.flight) .trail { display: block; position: fixed; z-index: 30; right: 6px; top: calc(var(--nav) + 12px); bottom: 12px; width: 22px; pointer-events: none; }
+  html.js:not(.flight) .trail::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; border-left: 2px dashed rgba(183, 192, 203, .35); }
+  .trail svg { position: absolute; left: 0; top: 0; width: 22px; will-change: transform; }
+  html.js:not(.flight) .stop { padding-right: calc(var(--gutter) + 14px); }
+
+  @media (min-width: 40rem) {
+    .brand { display: inline; }
+    .nav ul { margin: 0; }
+    .nav ul a { padding: 0 var(--s3); }
+    .scene { aspect-ratio: 21 / 9; }
+    .two { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 64rem) {
+    html:not(.flight) .stop { display: grid; grid-template-columns: minmax(0, 40rem) minmax(16rem, 24rem); justify-content: space-between; column-gap: var(--s7); align-items: start; }
+    html:not(.flight) .stop > .shot, html:not(.flight) .stop > .model { margin-top: calc(var(--s4) + 2.4rem); }
+    html:not(.flight) .stop .scene { grid-column: 1 / -1; aspect-ratio: 2.6 / 1; }
+    html:not(.flight) .copy.wide { grid-column: 1 / -1; max-width: 64rem; }
+  }
+  @media (max-width: 39.99rem) {
+    .nav-in { gap: var(--s2); padding-inline: .75rem; }
+    .nav ul { gap: 0; }
+    .nav ul a { font-size: .8rem; padding: 0 5px; gap: 3px; }
+    .nav .todo { font-size: .55rem; padding: 2px 3px; }
+    .nav .btn { padding: 0 .65rem; font-size: .85rem; min-height: 40px; }
+  }
+
+  /* ---------- flight mode: pinned horizontal route on big screens ---------- */
+  html.flight .route-wrap {
+    height: 100vh; overflow: hidden; overflow: clip;
+    background: linear-gradient(to bottom, #1E2D43 0%, var(--dusk) 45%, #34506F 91%, var(--dusk-lo) 91%);
+  }
+  html.flight .route { display: flex; height: 100%; width: max-content; will-change: transform; }
+  html.flight .route::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9vh;
+    border-top: 2px solid var(--chalk);
+    background: radial-gradient(rgba(230, 233, 227, .14) 1px, transparent 1.3px) 0 0 / 8px 8px;
+  }
+  html.flight .stop { flex: none; width: 100vw; height: 100vh; padding: calc(var(--nav) + 4vh) 6vw 0; }
+  html.flight .stop + .stop { padding-top: calc(var(--nav) + 4vh); }
+  html.flight .copy { position: relative; z-index: 2; }
+  html.flight .scene { position: absolute; left: 0; right: 0; bottom: 9vh; height: 50vh; margin: 0; aspect-ratio: auto; border: 0; background: none; }
+  html.flight .shot { position: absolute; z-index: 2; right: 6vw; top: calc(var(--nav) + 4vh); width: min(19rem, 22vw); margin: 0; }
+  html.flight .model { position: absolute; right: 6vw; top: calc(var(--nav) + 4vh); width: min(21rem, 24vw); margin: 0; }
+  html.flight .copy .shot-sm { position: relative; right: auto; top: auto; width: min(16rem, 100%); margin-top: var(--s4); }
+  html.flight .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: min(64rem, 82vw); max-width: none; }
+  html.flight .copy.wide { max-width: none; }
+  html.flight .drone { display: block; position: absolute; z-index: 3; left: 50vw; top: 0; width: 104px; margin-left: -52px; pointer-events: none; will-change: transform; }
+  html.flight .prop { transform-box: fill-box; transform-origin: center; animation: prop .09s linear infinite alternate; }
+  @keyframes prop { from { transform: scaleX(1); } to { transform: scaleX(.35); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  html.flight .blades { animation: spin 7s linear infinite; }
+  #about { cursor: crosshair; }
+  #about a, #about .copy { cursor: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.js:not(.flight) .trail { display: none; }
+    html.js:not(.flight) .stop { padding-right: var(--gutter); }
+    .btn, .links a { transition: none; }
+    .btn:hover, .links a:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- shared stipple patterns for the line-art scenes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="stip" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#E6E9E3" fill-opacity=".42"/><circle cx="6" cy="6" r="1.15" fill="#E6E9E3" fill-opacity=".42"/></pattern>
+    <pattern id="stipL" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r="1" fill="#E6E9E3" fill-opacity=".22"/><circle cx="7" cy="8" r="1" fill="#E6E9E3" fill-opacity=".22"/></pattern>
+    <pattern id="stipG" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#8CC084" fill-opacity=".5"/><circle cx="6" cy="6" r="1.2" fill="#8CC084" fill-opacity=".5"/></pattern>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">Christopher Khan</a>
+    <nav aria-label="Jump to">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="docs/resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-sun" href="mailto:christopherkhan08@gmail.com">Email me</a>
+  </div>
+</header>
+
+<div class="trail needs-js" aria-hidden="true">
+  <svg viewBox="0 0 22 14"><path d="M2 7h18" stroke="#E6E9E3" stroke-width="2" stroke-linecap="round"/><ellipse cx="4" cy="3" rx="4" ry="1.3" fill="#E6E9E3"/><ellipse cx="18" cy="3" rx="4" ry="1.3" fill="#E6E9E3"/><rect x="7" y="6" width="8" height="5" rx="1.5" fill="#E6E9E3"/><circle cx="15" cy="10" r="1.5" fill="#F4D35E"/></svg>
+</div>
+
+<main id="main">
+<div class="route-wrap">
+  <svg class="drone" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+    <ellipse class="prop" cx="16" cy="14" rx="15" ry="2.6" fill="#E6E9E3" fill-opacity=".75"/>
+    <ellipse class="prop" cx="104" cy="14" rx="15" ry="2.6" fill="#E6E9E3" fill-opacity=".75"/>
+    <path d="M16 17v8M104 17v8M12 27h96" stroke="#E6E9E3" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <rect x="11" y="22" width="10" height="9" rx="2" fill="#E6E9E3"/>
+    <rect x="99" y="22" width="10" height="9" rx="2" fill="#E6E9E3"/>
+    <rect x="40" y="24" width="42" height="16" rx="5" fill="#22324A" stroke="#E6E9E3" stroke-width="2.5"/>
+    <circle cx="82" cy="36" r="4.5" fill="#F4D35E"/>
+    <path d="M48 41l-7 11M74 41l7 11" stroke="#E6E9E3" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+
+  <div class="route">
+
+    <!-- 1. Jersey City: hero -->
+    <section class="stop" id="top" aria-labelledby="h-top">
+      <div class="copy">
+        <p class="sign"><span>Jersey City, NJ</span></p>
+        <h1 class="name" id="h-top"><span>Christopher</span><span>Khan</span></h1>
+        <p class="lede">I study mechanical engineering at Cornell University, class of 2030, and I'm a first-generation college student. I build small hardware (drones, motion systems, 3D-printed parts), do device research, and teach kids to build drones.</p>
+        <p class="status">Looking for Summer 2027 engineering internships in NJ/NY.</p>
+        <div class="actions">
+          <a class="btn btn-sun" href="mailto:christopherkhan08@gmail.com">Email me</a>
+          <a class="btn btn-line" href="#work">See my work</a>
+        </div>
+        <p class="hint">Scroll to fly the route, or use the menu to jump to a stop.</p>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 1600 600" preserveAspectRatio="xMaxYMax slice" focusable="false">
+          <path class="ln-w" d="M-600 574h140M-420 574h200M-180 574h140M-560 590h160M-320 590h220M-80 590h90M0 574h90M130 574h140M320 574h110M470 574h160M40 590h120M210 590h90M350 590h170M560 590h80"/>
+          <path class="ln" d="M0 548H660M60 548v-34M180 548v-34M300 548v-34M420 548v-34M540 548v-34M30 514H570"/>
+          <path class="ln" d="M612 548V432q0-16 18-16h14"/><circle class="lit" cx="648" cy="420" r="6"/>
+          <rect class="ln st" x="700" y="380" width="90" height="220"/>
+          <rect class="ln st-l" x="800" y="300" width="110" height="300"/>
+          <rect class="ln st" x="920" y="210" width="80" height="390"/>
+          <rect class="ln st-l" x="1010" y="330" width="120" height="270"/>
+          <path class="ln" d="M1040 330l8-40M1100 330l-8-40M1035 290h70v-48h-70zM1030 242l40-24 40 24"/>
+          <rect class="ln st" x="1140" y="160" width="100" height="440"/>
+          <path class="ln" d="M1190 160v-50"/><circle class="lit" cx="1190" cy="106" r="4"/>
+          <rect class="ln st-l" x="1250" y="260" width="90" height="340"/>
+          <rect class="ln st" x="1350" y="360" width="130" height="240"/>
+          <rect class="ln st-l" x="1490" y="300" width="90" height="300"/>
+          <rect class="ln st" x="1596" y="420" width="104" height="180"/><rect class="ln st-l" x="1712" y="350" width="90" height="250"/><rect class="ln st" x="1814" y="450" width="140" height="150"/><rect class="ln st-l" x="1966" y="390" width="110" height="210"/>
+          <g class="lit"><rect x="716" y="410" width="12" height="16"/><rect x="822" y="350" width="12" height="16"/><rect x="866" y="430" width="12" height="16"/><rect x="940" y="260" width="12" height="16"/><rect x="966" y="372" width="12" height="16"/><rect x="1164" y="220" width="12" height="16"/><rect x="1204" y="330" width="12" height="16"/><rect x="1270" y="300" width="12" height="16"/><rect x="1380" y="400" width="12" height="16"/><rect x="1512" y="350" width="12" height="16"/></g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. Solar field: about -->
+    <section class="stop" id="about" aria-labelledby="h-about">
+      <div class="copy">
+        <p class="sign"><span>Solar field</span></p>
+        <h2 id="h-about">About</h2>
+        <p>Three threads run through my work, and this route follows all of them: drones and flight, sustainability and clean energy, and hardware and research.</p>
+        <p>I grew up in Jersey City and I'm the first in my family to go to college. Now I'm at Cornell studying mechanical engineering.</p>
+        <p class="readout needs-js" aria-hidden="true">Watts from your cursor <strong id="watts">0</strong> W</p>
+        <p class="fine needs-js">Your cursor is the sun. Move it (or tap) over the field and the trackers turn to follow. It's a toy, not a measurement.</p>
+      </div>
+      <svg class="sun needs-js" id="sun" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><circle r="26" fill="#F4D35E"/><path d="M0-40v-12M0 40v12M-40 0h-12M40 0h12M28-28l9-9M-28 28l-9 9M28 28l9 9M-28-28l-9-9" stroke="#F4D35E" stroke-width="4" stroke-linecap="round"/></svg>
+      <div class="scene" aria-hidden="true">
+        <svg id="solar" viewBox="0 0 1600 600" preserveAspectRatio="xMaxYMax slice" focusable="false">
+          <path class="st-l" d="M-700 600Q-300 520 0 505Q240 470 520 488T1040 470T1600 462Q1950 470 2300 600Z"/><path class="ln" d="M-700 600Q-300 520 0 505Q240 470 520 488T1040 470T1600 462Q1950 470 2300 600"/>
+          <g>
+            <path class="ln" d="M1113 600l4-316M1127 600l-4-316"/><rect class="ln" x="1108" y="274" width="26" height="14" rx="4"/>
+            <g class="blades" style="transform-origin:1120px 280px"><path class="ln st" d="M1120 280q12-60 3-130q-12 70-3 130Z"/><path class="ln st" d="M1120 280q12-60 3-130q-12 70-3 130Z" transform="rotate(120 1120 280)"/><path class="ln st" d="M1120 280q12-60 3-130q-12 70-3 130Z" transform="rotate(240 1120 280)"/><circle class="lit" cx="1120" cy="280" r="6"/></g>
+          </g>
+          <g>
+            <path class="ln" d="M1395 600l3-300M1407 600l-3-300"/><rect class="ln" x="1390" y="292" width="22" height="12" rx="4"/>
+            <g class="blades" style="transform-origin:1400px 298px;animation-duration:9s"><path class="ln st" d="M1400 298q10-50 3-108q-10 58-3 108Z"/><path class="ln st" d="M1400 298q10-50 3-108q-10 58-3 108Z" transform="rotate(120 1400 298)"/><path class="ln st" d="M1400 298q10-50 3-108q-10 58-3 108Z" transform="rotate(240 1400 298)"/><circle class="lit" cx="1400" cy="298" r="5"/></g>
+          </g>
+          <path class="ln" d="M205 515v-58M375 512v-58M545 510v-58M715 506v-58M885 503v-58"/>
+          <path class="ln" d="M120 600v-98M290 600v-98M460 600v-98M630 600v-98M800 600v-98M970 600v-98"/>
+          <g class="tracker" data-x="205" data-y="457" data-s=".7" transform="translate(205 457) scale(.7)"><rect class="panel" x="-62" y="-6" width="124" height="10" rx="2"/></g>
+          <g class="tracker" data-x="375" data-y="454" data-s=".7" transform="translate(375 454) scale(.7)"><rect class="panel" x="-62" y="-6" width="124" height="10" rx="2"/></g>
+          <g class="tracker" data-x="545" data-y="452" data-s=".7" transform="translate(545 452) scale(.7)"><rect class="panel" x="-62" y="-6" width="124" height="10" rx="2"/></g>
+          <g class="tracker" data-x="715" data-y="448" data-s=".7" transform="translate(715 448) scale(.7)"><rect class="panel" x="-62" y="-6" width="124" height="10" rx="2"/></g>
+          <g class="tracker" data-x="885" data-y="445" data-s=".7" transform="translate(885 445) scale(.7)"><rect class="panel" x="-62" y="-6" width="124" height="10" rx="2"/></g>
+          <g class="tracker" data-x="120" data-y="502" transform="translate(120 502)"><rect class="panel" x="-62" y="-6" width="124" height="10" rx="2"/></g>
+          <g class="tracker" data-x="290" data-y="502" transform="translate(290 502)"><rect class="panel" x="-62" y="-6" width="124" height="10" rx="2"/></g>
+          <g class="tracker" data-x="460" data-y="502" transform="translate(460 502)"><rect class="panel" x="-62" y="-6" width="124" height="10" rx="2"/></g>
+          <g class="tracker" data-x="630" data-y="502" transform="translate(630 502)"><rect class="panel" x="-62" y="-6" width="124" height="10" rx="2"/></g>
+          <g class="tracker" data-x="800" data-y="502" transform="translate(800 502)"><rect class="panel" x="-62" y="-6" width="124" height="10" rx="2"/></g>
+          <g class="tracker" data-x="970" data-y="502" transform="translate(970 502)"><rect class="panel" x="-62" y="-6" width="124" height="10" rx="2"/></g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. Flight & Aerospace Academy -->
+    <section class="stop" id="work" aria-labelledby="h-academy">
+      <div class="copy">
+        <p class="sign"><span>Flight &amp; Aerospace Academy, Jersey City</span></p>
+        <h2 id="h-academy">Drone Engineer &amp; Build Mentor</h2>
+        <p class="where">June to August 2026</p>
+        <p>I taught students ages 13 to 17 drone assembly, CAD, coding and flight.</p>
+        <p class="stat"><strong>100%</strong><span>of students finished a working drone and attempted a test flight.</span></p>
+        <p>I'm now on the academy's advisory board.</p>
+        <figure class="shot shot-sm photo"><img src="images/academy-drones.webp" width="800" height="600" alt="Student-built quadcopters with red frames lined up on the floor beside their controllers" loading="lazy" decoding="async"></figure>
+      </div>
+      <figure class="shot photo"><img src="images/academy-mentor.webp" width="960" height="779" alt="Holding a student-built quadcopter at the Flight &amp; Aerospace Academy workshop" loading="lazy" decoding="async" style="object-position:50% 30%"></figure>
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 1600 600" preserveAspectRatio="xMaxYMax slice" focusable="false">
+          <path class="ln-d" d="M110 565C210 420 360 420 420 505S610 575 720 455"/>
+          <path class="ln-g" d="M240 600V488Q290 436 340 488V600M480 600V476Q540 414 600 476V600"/>
+          <path class="ln" d="M140 600l10-26 10 26ZM400 600l10-26 10 26Z"/>
+          <path class="ln" d="M706 452l28 10M706 462l28-10"/><ellipse class="ln" cx="706" cy="449" rx="9" ry="2"/><ellipse class="ln" cx="734" cy="449" rx="9" ry="2"/>
+          <path class="ln st-l" d="M820 600V400Q1060 236 1300 400V600Z"/>
+          <path class="ln" d="M900 600V350M1220 600V350M980 600V318M1140 600V318"/>
+          <rect class="ln glass" x="960" y="448" width="200" height="152"/>
+          <path class="ln" d="M978 540h164M990 540v60M1130 540v60"/>
+          <path class="ln" d="M1000 530l28-12M1000 518l28 12M1080 530l28-12M1080 518l28 12"/>
+          <rect class="lit" x="1048" y="470" width="24" height="10" rx="2"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 4. NextGen Green JC -->
+    <section class="stop" id="nextgen" aria-labelledby="h-nextgen">
+      <div class="copy">
+        <p class="sign"><span>Jersey City</span></p>
+        <h2 id="h-nextgen">NextGen Green JC</h2>
+        <p class="where">Co-founder, student nonprofit</p>
+        <p>I co-founded a student nonprofit that teaches kids about recycling and sustainability through Instagram and community cleanups.</p>
+        <p><a class="ext" href="https://nextgengreenjc.netlify.app/" rel="noopener">Visit the NextGen Green JC site</a></p>
+      </div>
+      <figure class="shot photo"><img src="images/nextgen-founders.webp" width="900" height="1200" alt="The NextGen Green JC founders together at an event" loading="lazy" decoding="async"></figure>
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 1600 600" preserveAspectRatio="xMaxYMax slice" focusable="false">
+          <path class="ln-d" d="M-700 588H0Q400 566 800 586T1600 582H2300"/>
+          <rect class="ln" x="350" y="520" width="60" height="80" rx="4"/><path class="ln" d="M344 520h72"/><path class="ln-g" d="M380 540l14 24h-28Z"/>
+          <rect class="ln" x="440" y="520" width="60" height="80" rx="4"/><path class="ln" d="M434 520h72"/><path class="ln-g" d="M470 540l14 24h-28Z"/>
+          <path class="ln st" d="M548 600q-8-42 16-48q24 6 16 48Z"/><path class="ln" d="M556 552q8-10 16 0"/>
+          <path class="ln" d="M720 600V510M860 600V480M1010 600V520M1180 600V470M1340 600V500M1480 600V490"/>
+          <circle class="ln st-g" cx="720" cy="462" r="50"/>
+          <circle class="ln st" cx="860" cy="412" r="70"/>
+          <circle class="ln st-g" cx="1010" cy="478" r="44"/>
+          <circle class="ln st" cx="1180" cy="392" r="80"/>
+          <circle class="ln st-g" cx="1340" cy="447" r="54"/>
+          <circle class="ln st" cx="1480" cy="426" r="64"/>
+          <path class="ln" d="M1060 560h120M1070 560v40M1170 560v40M1060 538h120"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 5. Hudson crossing + CLUE lab -->
+    <section class="stop" id="research" aria-labelledby="h-research">
+      <div class="copy">
+        <p class="sign"><span>Columbia University, New York</span></p>
+        <h2 id="h-research">IGZO thin-film transistor reliability</h2>
+        <p class="where">CLUE Lab, Prof. Ioannis Kymissis. Through Liberty Science Center's Partners in Science program.</p>
+        <p>I stress-tested IGZO thin-film transistors under heat and humidity, then measured how they changed: transfer and output curves, and threshold voltage shift.</p>
+        <p>I authored a research paper and presented the findings as a poster. <a class="ext" href="images/igzo-poster-public.jpg">View the research poster</a></p>
+        <p class="kit"><b>Methods:</b> heat and humidity stress testing, transfer/output curves, threshold voltage shift</p>
+      </div>
+      <figure class="shot photo pair">
+        <img src="images/igzo-probe-station.webp" width="640" height="853" alt="The probe station used to test the transistors, with curves on the monitor behind it" loading="lazy" decoding="async">
+        <img src="images/igzo-device.webp" width="640" height="853" alt="Probe tips on an IGZO thin-film transistor's contact pads, seen through the microscope" loading="lazy" decoding="async">
+      </figure>
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 1600 600" preserveAspectRatio="xMaxYMax slice" focusable="false">
+          <path class="ln-w" d="M-600 522h160M-380 522h220M-560 542h200M-300 542h240M-600 562h150M-400 562h260M-540 582h220M-260 582h200M0 522h120M170 522h200M420 522h140M40 542h160M250 542h120M420 542h180M0 562h90M140 562h220M410 562h120M560 562h70M60 582h170M280 582h140M470 582h150"/>
+          <path class="ln" d="M640 600q20-60 60-80h20"/>
+          <rect class="ln st-l" x="720" y="250" width="800" height="350"/>
+          <path class="ln" d="M704 250h832M720 268h800"/>
+          <rect class="ln glass" x="800" y="320" width="620" height="220"/>
+          <path class="ln" d="M840 510V350M840 510h170"/>
+          <path class="ln" d="M846 500C900 498 915 382 1000 362"/>
+          <path class="ln-g" d="M876 500C930 498 950 382 1005 364"/>
+          <path class="ln" d="M906 448h24M922 442l8 6-8 6"/>
+          <rect class="ln" x="1050" y="500" width="150" height="20"/><rect class="ln" x="1080" y="480" width="90" height="20"/>
+          <path class="ln" d="M1125 480V400M1112 360l-10-26M1138 360l10-26M1060 470l40 8M1190 470l-40 8"/><rect class="ln st" x="1105" y="360" width="40" height="40" rx="4"/>
+          <rect class="ln" x="1240" y="380" width="160" height="140"/><rect class="ln" x="1255" y="395" width="100" height="110"/>
+          <path class="ln-w" d="M1305 428q-14 22 0 30q14-8 0-30Z"/>
+          <circle class="ln" cx="1378" cy="420" r="11"/><path class="ln" d="M1378 448v36"/><circle class="lit" cx="1378" cy="488" r="6"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 6. Workbench: battery tray -->
+    <section class="stop" id="tray" aria-labelledby="h-tray">
+      <div class="copy">
+        <p class="sign"><span>The workbench</span></p>
+        <h2 id="h-tray">Drone battery tray</h2>
+        <p>A 3D-printable tray that lets a BetaFPV Cetus fit 550 mAh batteries. I modeled it in Onshape with Move Face and Boolean cuts on imported solids.</p>
+        <p class="kit"><b>Tools:</b> Onshape, 3D printing</p>
+      </div>
+      <figure class="model">
+        <model-viewer src="models/battery-tray.glb" poster="models/posters/battery-tray.png" reveal="manual" camera-controls auto-rotate
+          ar ar-modes="webxr scene-viewer quick-look" environment-image="neutral" tone-mapping="neutral" exposure="1"
+          shadow-intensity="0.8" shadow-softness="0.9" camera-orbit="35deg 65deg auto" interaction-prompt="none" alt="3D model of the drone battery tray, rotatable">
+          <img class="mv-fallback" src="models/posters/battery-tray.png" width="800" height="600" alt="" loading="lazy" decoding="async">
+        </model-viewer>
+        <span class="chip-3d needs-js" aria-hidden="true">3D</span>
+        <figcaption class="needs-js">Drag to rotate. Designed in Onshape.</figcaption>
+      </figure>
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 1600 600" preserveAspectRatio="xMaxYMax slice" focusable="false">
+          <path class="ln" d="M600 470H1520M600 486H1520M640 486V600M1480 486V600"/>
+          <rect class="ln st-l" x="760" y="250" width="220" height="220"/>
+          <path class="ln" d="M770 300h200M790 440h160"/><rect class="ln" x="840" y="290" width="40" height="24"/><path class="ln" d="M852 314l8 14 8-14"/>
+          <rect class="ln-g st-g" x="830" y="414" width="70" height="26"/>
+          <circle class="ln" cx="1010" cy="286" r="30"/><circle class="ln" cx="1010" cy="286" r="9"/><path class="ln-d" d="M992 300Q940 300 878 300"/>
+          <rect class="ln st-l" x="1060" y="170" width="420" height="200"/>
+          <path class="ln" d="M1110 200v70h24M1160 200v90h28M1430 200v40"/><circle class="ln" cx="1430" cy="268" r="26"/><circle class="ln" cx="1430" cy="268" r="8"/>
+          <rect class="ln" x="1196" y="420" width="76" height="28" rx="8"/><rect class="ln" x="1344" y="420" width="76" height="28" rx="8"/>
+          <rect class="ln st" x="1266" y="428" width="84" height="20" rx="4"/>
+          <rect class="ln-g" x="1274" y="450" width="68" height="14" rx="2"/><rect class="lit" x="1282" y="453" width="52" height="8" rx="2"/>
+          <path class="ln" d="M1350 434h10"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 7. Workbench: pan/tilt mount -->
+    <section class="stop" id="pantilt" aria-labelledby="h-pantilt">
+      <div class="copy">
+        <p class="sign"><span>The workbench</span></p>
+        <h2 id="h-pantilt">Vision-guided pan/tilt mount</h2>
+        <p>A Raspberry Pi 5 handles vision and an ESP32 drives NEMA 23 steppers.</p>
+        <p>My part: the 45:15 herringbone gear stage in Onshape, and the pixel-to-angle math that turns where something sits in the camera frame into how far to turn.</p>
+        <p class="kit"><b>Tools:</b> Onshape, Raspberry Pi 5, ESP32, NEMA 23 steppers</p>
+      </div>
+      <figure class="model">
+        <model-viewer src="models/herringbonegears.glb" poster="models/posters/herringbonegears.png" reveal="manual" camera-controls auto-rotate
+          ar ar-modes="webxr scene-viewer quick-look" environment-image="neutral" tone-mapping="neutral" exposure="1"
+          shadow-intensity="0.8" shadow-softness="0.9" camera-orbit="20deg 55deg 88%" interaction-prompt="none" alt="3D model of the 45:15 herringbone gear stage, rotatable">
+          <img class="mv-fallback" src="models/posters/herringbonegears.png" width="800" height="600" alt="" loading="lazy" decoding="async">
+        </model-viewer>
+        <span class="chip-3d needs-js" aria-hidden="true">3D</span>
+        <figcaption class="needs-js">Drag to rotate. Designed in Onshape.</figcaption>
+      </figure>
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 1600 600" preserveAspectRatio="xMaxYMax slice" focusable="false">
+          <path class="ln" d="M620 470H1520M620 486H1520M660 486V600M1480 486V600"/>
+          <rect class="ln st-l" x="790" y="440" width="260" height="30"/>
+          <path class="ln" d="M860 440v-40M1000 440v-40"/>
+          <g id="gearA" transform="translate(860 330)"><circle class="ln st-l" r="105"/><circle class="ln" r="14"/></g>
+          <g id="gearB" transform="translate(1000 330)"><circle class="ln st" r="35"/><circle class="ln" r="7"/></g>
+          <rect class="ln st" x="1120" y="400" width="80" height="70"/>
+          <path class="ln" d="M1100 400h120M1115 400V300M1205 400V300"/>
+          <rect class="ln" x="1130" y="300" width="62" height="40" rx="6"/><circle class="ln" cx="1192" cy="320" r="12"/>
+          <circle class="lit" cx="1115" cy="320" r="5"/><circle class="lit" cx="1205" cy="320" r="5"/>
+          <path class="ln-d" d="M1160 300C1170 230 1250 250 1290 262"/>
+          <rect class="ln glass" x="1290" y="170" width="230" height="150"/>
+          <path class="ln-d" d="M1405 180v130M1300 245h210"/>
+          <circle class="lit" cx="1462" cy="208" r="7"/>
+          <path class="ln" d="M1405 245L1456 212"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 8. Ithaca: skills + contact -->
+    <section class="stop" id="ithaca" aria-label="Cornell University: skills and contact">
+      <div class="copy wide">
+        <p class="sign"><span>Cornell University, Ithaca, NY</span></p>
+        <div class="two">
+          <div id="skills">
+            <h2>Skills</h2>
+            <dl class="skills">
+              <div><dt>CAD</dt><dd>Onshape, AutoCAD, Tinkercad</dd></div>
+              <div><dt>Fabrication</dt><dd>3D printing, FPV drone builds</dd></div>
+              <div><dt>Electronics</dt><dd>Arduino, ESP32, Raspberry Pi, servos and steppers</dd></div>
+              <div><dt>Lab</dt><dd>Thin-film device testing</dd></div>
+            </dl>
+          </div>
+          <div id="contact">
+            <h2>Contact</h2>
+            <p>Hiring for Summer 2027 in NJ or NY? Email is the fastest way to reach me.</p>
+            <a class="email" href="mailto:christopherkhan08@gmail.com">christopherkhan08@gmail.com</a>
+            <ul class="links">
+              <li><a href="docs/resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></li>
+              <li><a href="https://www.linkedin.com/in/christopher-khan-6085aa2b0/" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://github.com/christopherkhann" rel="noopener">GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 1600 600" preserveAspectRatio="xMaxYMax slice" focusable="false">
+          <!-- Cayuga Lake, far off -->
+          <path class="ln" style="stroke-opacity:.45" d="M-700 506Q-320 474 60 498Q130 506 170 522"/>
+          <path class="ln-w" d="M-600 524h180M-380 524h220M-120 524h170M-560 544h240M-260 544h200M10 544h150M-500 564h160M-300 564h260M40 564h120"/>
+          <!-- Libe Slope up to the plateau, gorge cut clean -->
+          <path class="st-l" d="M-700 600Q100 600 420 562Q760 506 900 420H1380L1386 470L1378 520L1392 600Z"/>
+          <path class="ln" d="M-700 600Q100 600 420 562Q760 506 900 420H1380L1386 470L1378 520L1392 600"/>
+          <path class="st-l" d="M1468 600L1478 540L1472 480L1480 430H2300V600Z"/>
+          <path class="ln" d="M1468 600L1478 540L1472 480L1480 430H2300"/>
+          <!-- waterfall + pool -->
+          <path class="ln-w" stroke-dasharray="14 10" d="M1404 446V590M1420 440V590M1436 442V590M1452 446V590"/>
+          <path class="ln-w" d="M1394 594h72"/>
+          <!-- suspension footbridge over the gorge -->
+          <path class="ln" d="M1376 420V396M1482 430V404M1376 398Q1429 426 1482 406M1376 420Q1429 434 1482 430"/>
+          <path class="ln" style="stroke-width:1.6" d="M1396 407v18M1412 413v15M1429 416v14M1446 414v15M1463 410v18"/>
+          <!-- trees on the slope and far bank -->
+          <path class="ln" d="M520 546v-26M640 524v-30M780 486v-24M1560 430v-26M1700 430v-30M1850 430v-24"/>
+          <circle class="ln st-g" cx="520" cy="496" r="26"/><circle class="ln st" cx="640" cy="462" r="34"/><circle class="ln st-g" cx="780" cy="438" r="24"/>
+          <circle class="ln st" cx="1560" cy="378" r="28"/><circle class="ln st-g" cx="1700" cy="368" r="34"/><circle class="ln st" cx="1850" cy="382" r="26"/>
+          <!-- Uris Library -->
+          <path class="ln st-l" d="M930 420V354L952 332H1164L1186 354V420Z"/>
+          <path class="ln" d="M962 410v-34q10-15 20 0v34M1002 410v-34q10-15 20 0v34M1042 410v-34q10-15 20 0v34M1082 410v-34q10-15 20 0v34M1122 410v-34q10-15 20 0v34"/>
+          <path class="lit" d="M1044 408v-32q8-12 16 0v32Z"/>
+          <!-- McGraw Tower: clock, arched belfry, pyramid roof -->
+          <rect class="ln st" x="1188" y="200" width="56" height="220"/>
+          <path class="ln" d="M1184 200h64M1186 150h60"/>
+          <path class="ln glass" d="M1192 200V150H1240V200Z"/>
+          <path class="ln" d="M1199 194v-28q7-11 14 0v28M1219 194v-28q7-11 14 0v28"/>
+          <circle class="lit" cx="1216" cy="176" r="4"/>
+          <path class="ln" d="M1184 150L1216 102L1248 150Z"/><path class="ln" d="M1216 102V88"/>
+          <circle class="ln" cx="1216" cy="244" r="15"/><path class="ln" style="stroke-width:2" d="M1216 244v-10M1216 244l7 4"/>
+          <path class="ln" d="M1204 300v40M1228 300v40"/>
+        </svg>
+      </div>
+    </section>
+
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <p>Christopher Khan. Jersey City to Ithaca.</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const html = document.documentElement;
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const flightMQ = matchMedia('(min-width: 64rem) and (min-height: 700px) and (prefers-reduced-motion: no-preference)');
+  const stops = $$('.stop');
+  const n = stops.length;
+  const scenes = $$('.scene svg');
+  const wrap = $('.route-wrap'), track = $('.route'), drone = $('.drone');
+  // Drone altitude (vh from top) over each stop.
+  const ALT = [50, 36, 47, 42, 33, 50, 46, 56];
+
+  // ---------- TODO links do nothing until real URLs go in ----------
+  $$('a[data-todo]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+  // ---------- flight mode (GSAP loaded only on screens that use it) ----------
+  let st = null, tween = null, droneY = null, droneR = null, loading = null;
+  const load = src => new Promise((ok, fail) => {
+    const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+  });
+  const loadGsap = () => loading || (loading = load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js')
+    .then(() => load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js')));
+
+  function onFlight(self) {
+    const f = self.progress * (n - 1);
+    const i = Math.min(n - 2, Math.floor(f));
+    const t = f - i, s = t * t * (3 - 2 * t);
+    droneY((ALT[i] + (ALT[i + 1] - ALT[i]) * s) * innerHeight / 100);
+    droneR(clamp(self.getVelocity() / 110, -12, 12));
+  }
+
+  async function setupFlight() {
+    html.classList.add('flight');
+    scenes.forEach(s => s.setAttribute('preserveAspectRatio', 'xMidYMax meet'));
+    try { await loadGsap(); } catch { teardownFlight(); return; }
+    if (!flightMQ.matches || st) return;
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.set(drone, { y: ALT[0] * innerHeight / 100 });
+    droneY = gsap.quickTo(drone, 'y', { duration: .5, ease: 'power2.out' });
+    droneR = gsap.quickTo(drone, 'rotation', { duration: .6, ease: 'power2.out' });
+    tween = gsap.to(track, {
+      x: () => -(track.scrollWidth - innerWidth),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: wrap, pin: true, start: 'top top',
+        end: () => '+=' + (n - 1) * innerHeight, // about one scroll-length per stop
+        scrub: .6, invalidateOnRefresh: true, onUpdate: onFlight,
+      },
+    });
+    st = tween.scrollTrigger;
+    window.__defaultSun && window.__defaultSun();
+    ScrollTrigger.addEventListener('scrollEnd', () => droneR && droneR(0));
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && target.closest('.stop')) goTo(stops.indexOf(target.closest('.stop')), 'auto');
+  }
+
+  function teardownFlight() {
+    if (st) { st.kill(true); tween.kill(); gsap.set(track, { clearProps: 'transform' }); gsap.set(drone, { clearProps: 'transform' }); }
+    st = tween = null;
+    html.classList.remove('flight');
+    scenes.forEach(s => s.setAttribute('preserveAspectRatio', 'xMaxYMax slice'));
+    window.__defaultSun && window.__defaultSun();
+  }
+
+  function goTo(i, behavior) {
+    const y = st.start + (i / (n - 1)) * (st.end - st.start);
+    window.scrollTo({ top: Math.round(y), behavior: behavior || 'smooth' });
+  }
+
+  if (flightMQ.matches) setupFlight(); else html.classList.remove('flight');
+  flightMQ.addEventListener('change', e => (e.matches ? setupFlight() : teardownFlight()));
+
+  // Nav and in-page links: in flight mode, jump to the stop's spot on the route.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.hasAttribute('data-todo') || !st) return;
+    const el = document.getElementById(a.getAttribute('href').slice(1));
+    const stop = el && el.closest('.stop');
+    if (!stop) return;
+    e.preventDefault();
+    goTo(stops.indexOf(stop));
+    history.replaceState(null, '', a.getAttribute('href'));
+    const h = el.matches('h1, h2') ? el : el.querySelector('h1, h2') || stop.querySelector('h1, h2');
+    h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+  });
+  // Keyboard users tabbing along the route: follow focus to its stop.
+  stops.forEach((s, i) => s.addEventListener('focusin', () => {
+    wrap.scrollLeft = 0;
+    if (st && Math.round(st.progress * (n - 1)) !== i) goTo(i);
+  }));
+
+  // ---------- solar field: the cursor is the sun ----------
+  const solar = $('#solar'), sunEl = $('#sun'), watts = $('#watts'), about = $('#about');
+  const trackers = $$('#solar .tracker').map(g => ({
+    g, panel: g.querySelector('.panel'), x: +g.dataset.x, y: +g.dataset.y, s: +(g.dataset.s || 1), a: 0, t: 0, aim: 0,
+  }));
+  const sun = { x: 1250, y: 110 };
+  let raf = 0, touched = false;
+  const toSvg = (cx, cy) => new DOMPoint(cx, cy).matrixTransform(solar.getScreenCTM().inverse());
+  function placeSun(cx, cy) {
+    const r = about.getBoundingClientRect();
+    sunEl.style.transform = `translate(${(cx - r.left).toFixed(0)}px, ${(cy - r.top).toFixed(0)}px)`;
+  }
+  function defaultSun() {
+    // park the sun in empty sky above the turbines until someone moves it
+    if (touched || !solar.getScreenCTM()) return;
+    const m = solar.getScreenCTM(), r = about.getBoundingClientRect();
+    const pt = new DOMPoint(1260, 150).matrixTransform(m);
+    const y = Math.max(r.top + 120, pt.y);
+    placeSun(pt.x, y);
+    const q = toSvg(pt.x, y); sun.x = q.x; sun.y = q.y;
+    aim(); trackers.forEach(k => (k.a = k.t)); draw();
+  }
+  function aim() {
+    trackers.forEach(k => {
+      k.aim = Math.atan2(sun.x - k.x, k.y - sun.y) * 180 / Math.PI; // 0 = straight up
+      k.t = clamp(k.aim, -60, 60); // single-axis trackers stop at +/-60 degrees
+    });
+  }
+  function draw() {
+    let total = 0;
+    const elev = clamp((540 - sun.y) / 480, .1, 1);
+    trackers.forEach(k => {
+      k.g.setAttribute('transform', `translate(${k.x} ${k.y}) rotate(${k.a.toFixed(1)}) scale(${k.s})`);
+      const lit = Math.max(0, Math.cos((k.aim - k.a) * Math.PI / 180)) * elev;
+      k.panel.style.fillOpacity = (0.08 + lit * 0.85).toFixed(2);
+      total += lit * (k.s === 1 ? 320 : 200);
+    });
+    watts.textContent = (Math.round(total / 10) * 10).toLocaleString('en-US');
+  }
+  function tick() {
+    let moving = false;
+    trackers.forEach(k => { const d = k.t - k.a; if (Math.abs(d) > .15) { k.a += d * .12; moving = true; } else k.a = k.t; });
+    draw();
+    raf = moving ? requestAnimationFrame(tick) : 0;
+  }
+  function setSun(e) {
+    if (!solar.getScreenCTM()) return;
+    touched = true;
+    placeSun(e.clientX, e.clientY);
+    const p = toSvg(e.clientX, e.clientY);
+    sun.x = p.x; sun.y = Math.min(p.y, 430);
+    aim();
+    if (reduce.matches) { trackers.forEach(k => (k.a = k.t)); draw(); }
+    else if (!raf) raf = requestAnimationFrame(tick);
+    else draw();
+  }
+  about.addEventListener('pointermove', setSun);
+  about.addEventListener('pointerdown', setSun);
+  aim(); trackers.forEach(k => (k.a = k.t)); draw();
+  defaultSun();
+  addEventListener('resize', defaultSun);
+  window.__defaultSun = defaultSun;
+
+  // ---------- herringbone gears (45:15) turn with scroll ----------
+  function gearPath(r, teeth) {
+    const d = [], depth = Math.max(5, r * .11), w = 2 * Math.PI / teeth;
+    const pt = (rad, a) => `${(rad * Math.sin(a)).toFixed(1)} ${(-rad * Math.cos(a)).toFixed(1)}`;
+    for (let i = 0; i < teeth; i++) {
+      const a = i * w;
+      d.push((i ? 'L' : 'M') + pt(r - depth / 2, a), 'L' + pt(r + depth / 2, a + w * .18), 'L' + pt(r + depth / 2, a + w * .45), 'L' + pt(r - depth / 2, a + w * .63), 'L' + pt(r - depth / 2, a + w));
+    }
+    let v = '';
+    for (let i = 0; i < teeth; i += (teeth > 20 ? 3 : 1)) {
+      const a = i * w + w * .3, r1 = r - depth - 4, r0 = r - depth - 4 - Math.min(14, r * .22);
+      v += 'M' + pt(r0, a - w * .32) + 'L' + pt(r1, a) + 'L' + pt(r0, a + w * .32);
+    }
+    return { outline: d.join('') + 'Z', chevrons: v };
+  }
+  const NS = 'http://www.w3.org/2000/svg';
+  const gears = [['#gearA', 105, 45, 0], ['#gearB', 35, 15, 0]].map(([sel, r, teeth]) => {
+    const g = $(sel), rot = document.createElementNS(NS, 'g'), { outline, chevrons } = gearPath(r, teeth);
+    const o = document.createElementNS(NS, 'path'); o.setAttribute('class', 'ln st-l'); o.setAttribute('d', outline);
+    const c = document.createElementNS(NS, 'path'); c.setAttribute('class', 'ln'); c.setAttribute('d', chevrons); c.style.strokeWidth = 1.6;
+    const hub = document.createElementNS(NS, 'circle'); hub.setAttribute('class', 'ln'); hub.setAttribute('r', r > 40 ? 14 : 7);
+    g.replaceChildren(rot); rot.append(o, c, hub);
+    return { rot, cx: g.transform.baseVal.consolidate().matrix.e };
+  });
+
+  // ---------- 3D models: script loads only when a model panel comes near ----------
+  const mvs = $$('model-viewer');
+  const syncRotate = () => mvs.forEach(m => (reduce.matches ? m.removeAttribute('auto-rotate') : m.setAttribute('auto-rotate', '')));
+  syncRotate(); reduce.addEventListener('change', syncRotate);
+  let mvLoaded = false;
+  const loadMV = () => {
+    if (mvLoaded) return; mvLoaded = true;
+    const sc = document.createElement('script'); sc.type = 'module';
+    sc.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js';
+    document.head.appendChild(sc);
+    customElements.whenDefined('model-viewer').then(() => mvs.forEach(m => {
+      const fb = m.querySelector('.mv-fallback'); if (fb) fb.hidden = true;
+      m.addEventListener('load', () => m.closest('.model').classList.add('live'));
+      // Poster first; the model downloads only when someone interacts
+      // (model-viewer 4.x: reveal="manual" + dismissPoster replaces reveal="interaction").
+      const reveal = () => { if (!m.loaded) m.dismissPoster(); };
+      m.addEventListener('pointerdown', reveal, { once: true });
+      m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(); } });
+    }));
+  };
+  const mvIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { loadMV(); mvIO.disconnect(); } }, { rootMargin: '400px' });
+  mvs.forEach(m => mvIO.observe(m));
+
+  // ---------- scroll-linked bits: gears + vertical-mode drone trail ----------
+  const trail = $('.trail'), trailDrone = trail.querySelector('svg');
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    if (reduce.matches) return;
+    const a = scrollY * .12;
+    gears[0].rot.setAttribute('transform', `rotate(${(a % 360).toFixed(2)})`);
+    gears[1].rot.setAttribute('transform', `rotate(${((-a * 3 + 6) % 360).toFixed(2)})`);
+    if (!st) {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? scrollY / max : 0;
+      trailDrone.style.transform = `translateY(${(p * (trail.clientHeight - 16)).toFixed(1)}px)`;
+    }
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+});
+</script>
+</body>
+</html>

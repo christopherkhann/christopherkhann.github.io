@@ -1,0 +1,17 @@
+temporary screenshots/
+brief.md
+redesign.md
+CLAUDE.md
+serve.mjs
+node_modules/
+.env
+
+# unused originals / private
+images/igzoposter.jpg
+images/igzo1.jpg
+images/igzo2.jpg
+images/drones.jpg
+images/holdingdrone.jpg
+models/herringbonegears.gltf
+models/BetaFPV_Air65_BatteryHolder_NoScrew.gltf
+images/Christopher Khan Resume.pdf
